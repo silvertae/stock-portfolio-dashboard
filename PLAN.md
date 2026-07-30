@@ -391,28 +391,28 @@ canonical JSON과 앱의 도메인 DTO 사이에 명시적인 경계를 만든�
 
 범용 reverse proxy 없이 앱이 필요한 조회 라우트만 구현한다.
 
-- [ ] `firebase-admin`으로 ID 토큰을 검증한다.
-- [ ] `email_verified`와 고정 `OWNER_UID` 일치를 요구한다.
-- [ ] `/api/stocks`, `/api/prices`, `/api/exchange-rate`를 명시적으로 구현한다.
-- [ ] 클라이언트 입력을 Zod로 검증하고 허용한 query만 upstream 요청에 사용한다.
-- [ ] 최대 200개 symbol, 허용 문자, 중복 제거, 정규화를 검증한다.
-- [ ] 안정된 내부 에러 envelope와 HTTP 상태 매핑을 정의한다.
-- [ ] exact origin 목록 기반 CORS를 적용한다. localhost와 프로덕션 origin만 기본 허용한다.
-- [ ] 기본정보 24시간, 가격 수십 초, 환율 60초 수준의 bounded 인메모리 캐시를 적용한다.
-- [ ] 인증 전용 미들웨어와 공개 `/healthz`의 경계를 분리한다.
+- [x] `firebase-admin`으로 ID 토큰을 검증한다.
+- [x] `email_verified`와 고정 `OWNER_UID` 일치를 요구한다.
+- [x] `/api/stocks`, `/api/prices`, `/api/exchange-rate`를 명시적으로 구현한다.
+- [x] 클라이언트 입력을 Zod로 검증하고 허용한 query만 upstream 요청에 사용한다.
+- [x] 최대 200개 symbol, 허용 문자, 중복 제거, 정규화를 검증한다.
+- [x] 안정된 내부 에러 envelope와 HTTP 상태 매핑을 정의한다.
+- [x] exact origin 목록 기반 CORS를 적용한다. localhost와 프로덕션 origin만 기본 허용한다.
+- [x] 기본정보 24시간, 가격 수십 초, 환율 60초 수준의 bounded 인메모리 캐시를 적용한다.
+- [x] 인증 전용 미들웨어와 공개 `/healthz`의 경계를 분리한다.
 
 **테스트**
 
-- [ ] 토큰 없음/위조 토큰은 401, 다른 UID는 403이다.
-- [ ] 잘못된 symbol/query는 upstream 호출 없이 400이다.
-- [ ] 정의하지 않은 주문·조건주문·임의 경로는 404이며 upstream 호출이 없다.
-- [ ] 캐시 hit에서는 upstream 호출과 rate-limit 토큰 소비가 없다.
-- [ ] 허용하지 않은 origin에는 CORS 응답 헤더가 없다.
+- [x] 토큰 없음/위조 토큰은 401, 다른 UID는 403이다.
+- [x] 잘못된 symbol/query는 upstream 호출 없이 400이다.
+- [x] 정의하지 않은 주문·조건주문·임의 경로는 404이며 upstream 호출이 없다.
+- [x] 캐시 hit에서는 upstream 호출과 rate-limit 토큰 소비가 없다.
+- [x] 허용하지 않은 origin에는 CORS 응답 헤더가 없다.
 
 **완료 조건**
 
-- [ ] 인증·입력·upstream·응답 DTO 경계가 각각 독립 테스트로 검증된다.
-- [ ] `bun run verify`가 통과한다.
+- [x] 인증·입력·upstream·응답 DTO 경계가 각각 독립 테스트로 검증된다.
+- [x] `bun run verify`가 통과한다.
 
 ### Task 5: Firebase 로그인 셸과 Firestore 보안 규칙
 
