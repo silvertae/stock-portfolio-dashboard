@@ -1,0 +1,36 @@
+{
+  "name": "stock-portfolio-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.14",
+  "engines": {
+    "node": "22.22.0",
+    "bun": "1.3.14"
+  },
+  "workspaces": [
+    "web",
+    "proxy",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:shared": "bun run --cwd packages/shared build",
+    "dev": "bun run build:shared && bun run --parallel --filter '@stock-portfolio/web' --filter '@stock-portfolio/proxy' dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "bun run build:shared && bun run --parallel --workspaces typecheck",
+    "test": "bun run build:shared && bun run --parallel --workspaces test",
+    "build": "bun run build:shared && bun run --parallel --filter '@stock-portfolio/web' --filter '@stock-portfolio/proxy' build",
+    "verify": "bun run lint && bun run format:check && bun run typecheck && bun run test && bun run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.8.0",
+    "globals": "17.8.0",
+    "prettier": "3.9.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.65.0",
+    "vitest": "4.1.10"
+  }
+}
