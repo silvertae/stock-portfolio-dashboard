@@ -16,6 +16,8 @@
   "scripts": {
     "build:shared": "bun run --cwd packages/shared build",
     "dev": "bun run build:shared && bun run --parallel --filter '@stock-portfolio/web' --filter '@stock-portfolio/proxy' dev",
+    "update:toss-spec": "bun run packages/shared/scripts/update-toss-spec.ts",
+    "gen:toss-types": "openapi-typescript packages/shared/openapi/toss.json -o packages/shared/src/generated/toss.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -28,6 +30,7 @@
     "@eslint/js": "10.0.1",
     "eslint": "10.8.0",
     "globals": "17.8.0",
+    "openapi-typescript": "7.13.0",
     "prettier": "3.9.6",
     "typescript": "5.9.3",
     "typescript-eslint": "8.65.0",

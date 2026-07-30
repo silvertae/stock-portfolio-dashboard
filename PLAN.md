@@ -341,24 +341,24 @@ graph LR
 
 canonical JSON과 앱의 도메인 DTO 사이에 명시적인 경계를 만든다.
 
-- [ ] `bun run update:toss-spec`이 canonical JSON을 내려받아 버전과 형식을 검증한다.
-- [ ] 검증한 `packages/shared/openapi/toss.json`과 버전·해시 메타데이터를 커밋한다.
-- [ ] `bun run gen:toss-types`는 네트워크가 아닌 커밋된 스냅샷에서 타입을 생성한다.
-- [ ] `StockInfo`, `Price`, `Candle`, `ExchangeRate`, `MarketCalendar`, 공통 에러 DTO를 정의한다.
-- [ ] Toss decimal 필드는 경계에서 string으로 유지한다.
-- [ ] 실제 사용하는 필드만 좁힌 Zod 응답 스키마와 프록시 요청 스키마를 정의한다.
-- [ ] spec 갱신 시 생성물 diff를 검토하는 절차를 문서화한다.
+- [x] `bun run update:toss-spec`이 canonical JSON을 내려받아 버전과 형식을 검증한다.
+- [x] 검증한 `packages/shared/openapi/toss.json`과 버전·해시 메타데이터를 커밋한다.
+- [x] `bun run gen:toss-types`는 네트워크가 아닌 커밋된 스냅샷에서 타입을 생성한다.
+- [x] `StockInfo`, `Price`, `Candle`, `ExchangeRate`, `MarketCalendar`, 공통 에러 DTO를 정의한다.
+- [x] Toss decimal 필드는 경계에서 string으로 유지한다.
+- [x] 실제 사용하는 필드만 좁힌 Zod 응답 스키마와 프록시 요청 스키마를 정의한다.
+- [x] spec 갱신 시 생성물 diff를 검토하는 절차를 문서화한다.
 
 **테스트**
 
-- [ ] 정상 fixture 파싱이 성공한다.
-- [ ] 필수 필드 누락, 잘못된 decimal, 알 수 없는 interval 파싱이 실패한다.
-- [ ] 알려지지 않은 미래 enum 값에 대한 정책이 테스트로 고정되어 있다.
+- [x] 정상 fixture 파싱이 성공한다.
+- [x] 필수 필드 누락, 잘못된 decimal, 알 수 없는 interval 파싱이 실패한다.
+- [x] 알려지지 않은 미래 enum 값에 대한 정책이 테스트로 고정되어 있다.
 
 **완료 조건**
 
-- [ ] spec 스냅샷에서 생성 타입까지 오프라인 재생성이 가능하다.
-- [ ] `bun run verify`가 통과한다.
+- [x] spec 스냅샷에서 생성 타입까지 오프라인 재생성이 가능하다.
+- [x] `bun run verify`가 통과한다.
 
 ### Task 3: Toss API 클라이언트 코어
 

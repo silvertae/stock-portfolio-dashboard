@@ -10,6 +10,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./contracts": {
+      "types": "./dist/contracts/toss.d.ts",
+      "import": "./dist/contracts/toss.js",
+      "default": "./dist/contracts/toss.js"
     }
   },
   "files": [
@@ -19,5 +24,8 @@
     "build": "tsc -b",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "4.4.3"
   }
 }
