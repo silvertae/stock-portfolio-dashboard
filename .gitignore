@@ -1,6 +1,7 @@
 node_modules/
 dist/
 coverage/
+.playwright-mcp/
 .DS_Store
 
 .env
@@ -9,4 +10,3 @@ coverage/
 !.env.example
 
 *.tsbuildinfo
-

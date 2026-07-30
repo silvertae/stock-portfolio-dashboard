@@ -2,5 +2,6 @@ bun.lock
 coverage/
 dist/
 node_modules/
+.playwright-mcp/
 packages/shared/openapi/toss.json
 packages/shared/src/generated/toss.ts
