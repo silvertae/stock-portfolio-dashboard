@@ -1,0 +1,12 @@
+# Firebase와 같은 GCP 프로젝트 ID를 넣습니다.
+project_id = "your-gcp-project-id"
+
+# Firestore 위치와 맞추는 서울 리전입니다.
+region = "asia-northeast3"
+
+# Vercel 프로덕션 origin으로 바꿉니다. 경로나 마지막 /를 넣지 않습니다.
+allowed_origins = ["https://your-project.vercel.app"]
+
+# Artifact Registry에 push한 고정 tag 또는 digest를 넣습니다.
+# 첫 bootstrap 계획에는 임시값을 넣고, image push 뒤 실제 URL로 바꿉니다.
+image = "asia-northeast3-docker.pkg.dev/your-gcp-project-id/stock-portfolio/proxy:bootstrap"

@@ -448,15 +448,15 @@ Toss 실호출과 무관하게 로그인과 사용자 데이터 보안 경계를
 
 프록시의 첫 실제 vertical slice를 고정 IP 경로로 배포한다.
 
-- [ ] Terraform으로 Artifact Registry, VPC, 서브넷, Cloud Router, 예약 IP, Cloud NAT를 정의한다.
-- [ ] Cloud Run 전용 서비스 계정과 최소 IAM 권한을 정의한다.
-- [ ] Secret Manager secret 리소스만 Terraform으로 만들고 secret 값은 state 밖에서 주입한다.
-- [ ] Cloud Run에 Direct VPC egress `all-traffic`과 수동 NAT IP를 연결한다.
-- [ ] 서비스 레벨 `max-instances=1`, `min-instances=0`과 합리적인 request timeout을 설정한다.
-- [ ] 토큰 캐시가 다중 인스턴스에 안전하지 않으며 배포 중 일시적 401 복구에 의존함을 운영 문서에 기록한다.
-- [ ] 네트워크 준비 지연을 고려한 startup/readiness 또는 첫 호출 재시도 전략을 적용한다.
+- [x] Terraform으로 Artifact Registry, VPC, 서브넷, Cloud Router, 예약 IP, Cloud NAT를 정의한다.
+- [x] Cloud Run 전용 서비스 계정과 최소 IAM 권한을 정의한다.
+- [x] Secret Manager secret 리소스만 Terraform으로 만들고 secret 값은 state 밖에서 주입한다.
+- [x] Cloud Run에 Direct VPC egress `all-traffic`과 수동 NAT IP를 연결한다.
+- [x] 서비스 레벨 `max-instances=1`, `min-instances=0`과 합리적인 request timeout을 설정한다.
+- [x] 토큰 캐시가 다중 인스턴스에 안전하지 않으며 배포 중 일시적 401 복구에 의존함을 운영 문서에 기록한다.
+- [x] 네트워크 준비 지연을 고려한 startup/readiness 또는 첫 호출 재시도 전략을 적용한다.
 - [ ] 확보한 예약 IP를 토스 허용 IP에 등록한다.
-- [ ] Cloud Run URL은 공개하되 모든 `/api/*` 데이터 경로를 Firebase 인증으로 보호한다.
+- [x] Cloud Run URL은 공개하되 모든 `/api/*` 데이터 경로를 Firebase 인증으로 보호한다.
 
 **검증**
 

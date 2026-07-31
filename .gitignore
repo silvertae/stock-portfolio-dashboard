@@ -11,3 +11,10 @@ coverage/
 
 *.tsbuildinfo
 firestore-debug.log
+
+# Terraform working files and state. Keep .terraform.lock.hcl committed.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
