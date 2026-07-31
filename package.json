@@ -18,13 +18,15 @@
     "dev": "bun run build:shared && bun run --parallel --filter '@stock-portfolio/web' --filter '@stock-portfolio/proxy' dev",
     "update:toss-spec": "bun run packages/shared/scripts/update-toss-spec.ts",
     "gen:toss-types": "openapi-typescript packages/shared/openapi/toss.json -o packages/shared/src/generated/toss.ts",
+    "configure:firestore-owner": "bun run scripts/configure-firestore-owner.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "bun run build:shared && bun run --parallel --workspaces typecheck",
     "test": "bun run build:shared && bun run --parallel --workspaces test",
+    "test:rules": "NO_UPDATE_NOTIFIER=1 bun run --cwd web test:rules",
     "build": "bun run build:shared && bun run --parallel --filter '@stock-portfolio/web' --filter '@stock-portfolio/proxy' build",
-    "verify": "bun run lint && bun run format:check && bun run typecheck && bun run test && bun run build"
+    "verify": "bun run lint && bun run format:check && bun run typecheck && bun run test && bun run test:rules && bun run build"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

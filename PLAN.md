@@ -418,31 +418,31 @@ canonical JSON과 앱의 도메인 DTO 사이에 명시적인 경계를 만든�
 
 Toss 실호출과 무관하게 로그인과 사용자 데이터 보안 경계를 먼저 완성한다.
 
-- [ ] Firebase Auth Google 로그인/로그아웃 상태를 React에 연결한다.
+- [x] Firebase Auth Google 로그인/로그아웃 상태를 React에 연결한다.
 - [ ] 첫 소유자 로그인 후 Firebase UID를 확인하고 `OWNER_UID`를 확정한다.
-- [ ] TanStack Query와 프록시 API 클라이언트 셸을 구성한다.
-- [ ] Figma에서 추출한 색상·간격·radius·타이포를 semantic CSS token으로 중앙화한다.
-- [ ] Hanken Grotesk와 IBM Plex Sans의 배포 가능한 source와 weight를 확인하고 전역 폰트를 설정한다.
-- [ ] desktop top navigation, sidebar, content canvas를 재사용 가능한 layout component로 구현한다.
-- [ ] tablet/mobile에서는 sidebar drawer와 compact top bar로 전환한다.
-- [ ] Figma의 주문·입출금·지원 메뉴는 렌더링하지 않는다.
-- [ ] `Architect`는 `Portfolio Planner`, `Chart Analysis`는 `Chart`처럼 실제 MVP 용어로 바꾼다.
-- [ ] 프록시 요청에 최신 Firebase ID 토큰을 자동 첨부한다.
-- [ ] 앱 인증 401은 로그인 만료 상태로 변환하고 upstream 오류와 구분한다.
-- [ ] Firestore 규칙이 `request.auth.uid == "<OWNER_UID>" && request.auth.uid == uid`를 요구하게 한다.
-- [ ] watchlist/portfolio 문서의 허용 필드, 타입, 기본 크기 제한을 규칙에 넣는다.
-- [ ] Firebase Emulator Suite에서 규칙 테스트를 구성한다.
+- [x] TanStack Query와 프록시 API 클라이언트 셸을 구성한다.
+- [x] Figma에서 추출한 색상·간격·radius·타이포를 semantic CSS token으로 중앙화한다.
+- [x] Hanken Grotesk와 IBM Plex Sans의 배포 가능한 source와 weight를 확인하고 전역 폰트를 설정한다.
+- [x] desktop top navigation, sidebar, content canvas를 재사용 가능한 layout component로 구현한다.
+- [x] tablet/mobile에서는 sidebar drawer와 compact top bar로 전환한다.
+- [x] Figma의 주문·입출금·지원 메뉴는 렌더링하지 않는다.
+- [x] `Architect`는 `Portfolio Planner`, `Chart Analysis`는 `Chart`처럼 실제 MVP 용어로 바꾼다.
+- [x] 프록시 요청에 최신 Firebase ID 토큰을 자동 첨부한다.
+- [x] 앱 인증 401은 로그인 만료 상태로 변환하고 upstream 오류와 구분한다.
+- [x] Firestore 규칙이 `request.auth.uid == "<OWNER_UID>" && request.auth.uid == uid`를 요구하게 한다.
+- [x] watchlist/portfolio 문서의 허용 필드, 타입, 기본 크기 제한을 규칙에 넣는다.
+- [x] Firebase Emulator Suite에서 규칙 테스트를 구성한다.
 
 **테스트**
 
-- [ ] 로그인/로그아웃/토큰 갱신 상태 전환이 렌더 테스트로 검증된다.
-- [ ] 소유자는 읽기·쓰기가 가능하고 타 UID와 비로그인 사용자는 거부된다.
-- [ ] 허용하지 않은 필드와 잘못된 문서 타입은 거부된다.
+- [x] 로그인/로그아웃/토큰 갱신 상태 전환이 렌더 테스트로 검증된다.
+- [x] 소유자는 읽기·쓰기가 가능하고 타 UID와 비로그인 사용자는 거부된다.
+- [x] 허용하지 않은 필드와 잘못된 문서 타입은 거부된다.
 
 **완료 조건**
 
 - [ ] 로컬에서 소유자 로그인과 보호 화면 진입이 동작한다.
-- [ ] Firestore 규칙 테스트와 `bun run verify`가 통과한다.
+- [x] Firestore 규칙 테스트와 `bun run verify`가 통과한다.
 
 ### Task 6: Terraform 기반 GCP 배포와 고정 IP
 

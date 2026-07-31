@@ -1,0 +1,19 @@
+:root {
+  --color-bg: #0b0e11;
+  --color-surface: #1e2329;
+  --color-surface-strong: #111417;
+  --color-border: #2b3139;
+  --color-text: #eaecef;
+  --color-muted: #707a8a;
+  --color-accent: #f0b90b;
+  --color-accent-strong: #fcd535;
+  --color-positive: #0ecb81;
+  --color-negative: #ffb4ab;
+  --font-ui:
+    "Hanken Grotesk", Inter, Pretendard, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-number: "IBM Plex Sans", ui-monospace, SFMono-Regular, monospace;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --sidebar-width: 256px;
+}

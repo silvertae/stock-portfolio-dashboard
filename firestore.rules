@@ -1,0 +1,57 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Replace this value with `bun run configure:firestore-owner -- <UID>`
+    // before deploying rules. The placeholder safely denies every real user.
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.uid == "OWNER_UID_TO_BE_SET";
+    }
+
+    function validWatchlist(data) {
+      return data.keys().hasOnly([
+          "symbol", "name", "market", "currency", "sortOrder", "addedAt", "updatedAt"
+        ])
+        && data.symbol is string
+        && data.symbol.size() > 0
+        && data.symbol.size() <= 24
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 120
+        && data.market is string
+        && data.market.size() > 0
+        && data.market.size() <= 40
+        && data.currency is string
+        && data.currency.size() == 3
+        && data.sortOrder is int
+        && data.sortOrder >= 0
+        && data.sortOrder <= 10000
+        && data.addedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function validPortfolio(data) {
+      return data.keys().hasOnly(["totalBudgetKrw", "allocations", "updatedAt"])
+        && data.totalBudgetKrw is int
+        && data.totalBudgetKrw >= 0
+        && data.totalBudgetKrw <= 1000000000000
+        && data.allocations is list
+        && data.allocations.size() <= 200
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{uid}/watchlist/{symbol} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validWatchlist(request.resource.data);
+      allow delete: if isOwner(uid);
+    }
+
+    match /users/{uid}/portfolio/current {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validPortfolio(request.resource.data);
+      allow delete: if isOwner(uid);
+    }
+  }
+}
