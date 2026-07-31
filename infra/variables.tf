@@ -15,14 +15,14 @@ variable "region" {
 }
 
 variable "allowed_origins" {
-  description = "프록시 API를 호출할 정확한 HTTPS 웹 origin 목록입니다."
+  description = "프록시 API를 호출할 정확한 웹 origin 목록입니다. 운영 HTTPS origin과 필요한 경우 http://localhost:5173만 허용합니다."
   type        = list(string)
 
   validation {
     condition = alltrue([
-      for origin in var.allowed_origins : can(regex("^https://[^/]+$", origin))
+      for origin in var.allowed_origins : origin == "http://localhost:5173" || can(regex("^https://[^/]+$", origin))
     ])
-    error_message = "allowed_origins must contain exact HTTPS origins without paths."
+    error_message = "allowed_origins must contain exact HTTPS origins or http://localhost:5173, without paths."
   }
 }
 

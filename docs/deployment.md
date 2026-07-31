@@ -27,7 +27,7 @@ cp infra/terraform.tfvars.example infra/terraform.tfvars
 `infra/terraform.tfvars`에 다음만 입력한다.
 
 - `project_id`: Firebase 프로젝트 ID
-- `allowed_origins`: 최종 Vercel URL의 origin 하나. 아직 Vercel URL이 없으면 배포를 진행하지 않는다.
+- `allowed_origins`: 최종 Vercel URL의 origin과 로컬 검증용 `http://localhost:5173`을 넣는다. 로컬 검증을 끝낸 뒤에는 `localhost`를 제거한다. 아직 Vercel URL이 없으면 배포를 진행하지 않는다.
 - `image`: 임시 image 주소로 두고, image push 이후 실제 tag 또는 digest로 교체한다.
 
 초기에는 Artifact Registry, 실행 서비스 계정, secret 컨테이너만 만든다. `-target`은 bootstrap에만 쓰고 이후에는 절대 사용하지 않는다.
