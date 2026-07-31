@@ -419,7 +419,7 @@ canonical JSON과 앱의 도메인 DTO 사이에 명시적인 경계를 만든�
 Toss 실호출과 무관하게 로그인과 사용자 데이터 보안 경계를 먼저 완성한다.
 
 - [x] Firebase Auth Google 로그인/로그아웃 상태를 React에 연결한다.
-- [ ] 첫 소유자 로그인 후 Firebase UID를 확인하고 `OWNER_UID`를 확정한다.
+- [x] 첫 소유자 로그인 후 Firebase UID를 확인하고 `OWNER_UID`를 확정한다.
 - [x] TanStack Query와 프록시 API 클라이언트 셸을 구성한다.
 - [x] Figma에서 추출한 색상·간격·radius·타이포를 semantic CSS token으로 중앙화한다.
 - [x] Hanken Grotesk와 IBM Plex Sans의 배포 가능한 source와 weight를 확인하고 전역 폰트를 설정한다.
@@ -441,7 +441,7 @@ Toss 실호출과 무관하게 로그인과 사용자 데이터 보안 경계를
 
 **완료 조건**
 
-- [ ] 로컬에서 소유자 로그인과 보호 화면 진입이 동작한다.
+- [x] 로컬에서 소유자 로그인과 보호 화면 진입이 동작한다.
 - [x] Firestore 규칙 테스트와 `bun run verify`가 통과한다.
 
 ### Task 6: Terraform 기반 GCP 배포와 고정 IP

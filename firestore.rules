@@ -7,7 +7,7 @@ service cloud.firestore {
     function isOwner(uid) {
       return request.auth != null
         && request.auth.uid == uid
-        && request.auth.uid == "OWNER_UID_TO_BE_SET";
+        && request.auth.uid == "WC3SOmVMfJQc9i8CntA4bIayENC3";
     }
 
     function validWatchlist(data) {

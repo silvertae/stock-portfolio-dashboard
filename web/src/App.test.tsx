@@ -1,7 +1,22 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { App } from "./App";
+
+vi.mock("./auth/gateway", () => ({
+  authGateway: {
+    async getIdToken() {
+      return null;
+    },
+    isAvailable: false,
+    observe(listener: (user: null) => void) {
+      listener(null);
+      return () => undefined;
+    },
+    async signIn() {},
+    async signOut() {},
+  },
+}));
 
 describe("App", () => {
   it("renders the local mock portfolio preview", () => {

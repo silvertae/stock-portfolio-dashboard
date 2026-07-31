@@ -9,7 +9,7 @@ import {
 import { deleteDoc, doc, getDoc, setDoc } from "firebase/firestore";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 
-const ownerUid = "owner-uid";
+let ownerUid = "owner-uid";
 let testEnvironment: RulesTestEnvironment;
 
 function ownerFirestore() {
@@ -35,9 +35,16 @@ beforeAll(async () => {
     new URL("../../firestore.rules", import.meta.url),
     "utf8",
   );
+  const placeholder = "OWNER_UID_TO_BE_SET";
+  const configuredOwner = rules.match(/request\.auth\.uid == "([^"]+)";/)?.[1];
+
+  if (configuredOwner !== undefined && configuredOwner !== placeholder) {
+    ownerUid = configuredOwner;
+  }
+
   testEnvironment = await initializeTestEnvironment({
     firestore: {
-      rules: rules.replace("OWNER_UID_TO_BE_SET", ownerUid),
+      rules: rules.replace(placeholder, ownerUid),
     },
     projectId: "stock-portfolio-test",
   });
