@@ -15,6 +15,11 @@
       "types": "./dist/contracts/toss.d.ts",
       "import": "./dist/contracts/toss.js",
       "default": "./dist/contracts/toss.js"
+    },
+    "./symbols": {
+      "types": "./dist/symbols.d.ts",
+      "import": "./dist/symbols.js",
+      "default": "./dist/symbols.js"
     }
   },
   "files": [

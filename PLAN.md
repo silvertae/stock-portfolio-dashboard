@@ -474,21 +474,21 @@ Toss 실호출과 무관하게 로그인과 사용자 데이터 보안 경계를
 
 외부 원본 갱신과 사용자 검색을 분리해 Vercel 빌드가 외부 사이트 가용성에 의존하지 않게 한다.
 
-- [ ] KRX와 NASDAQ Trader 원본 다운로드·파싱 스크립트를 구현한다.
-- [ ] 테스트 종목, 잘못된 행, 중복 symbol과 지원하지 않는 시장을 명시적으로 필터링한다.
-- [ ] `{symbol, name, englishName?, market, currency}` 최소 JSON과 갱신일을 생성한다.
-- [ ] 생성 결과를 정렬해 같은 입력에서 byte-stable한 산출물이 나오게 한다.
-- [ ] 한글명, 영문명, ticker 접두어, 대소문자, 초성 검색을 구현한다.
-- [ ] 정확한 ticker와 ticker prefix를 일반 부분 일치보다 우선한다.
-- [ ] desktop 검색은 Figma top navigation 검색창에, mobile 검색은 compact top bar/drawer에 배치한다.
-- [ ] 회사 로고 대신 ticker/종목명 기반 접근 가능한 텍스트 badge를 사용한다.
-- [ ] 후보 선택 시 `/api/stocks`로 Toss 지원 여부와 최신 이름을 검증한다.
+- [x] KRX와 NASDAQ Trader 원본 다운로드·파싱 스크립트를 구현한다.
+- [x] 테스트 종목, 잘못된 행, 중복 symbol과 지원하지 않는 시장을 명시적으로 필터링한다.
+- [x] `{symbol, name, englishName?, market, currency}` 최소 JSON과 갱신일을 생성한다.
+- [x] 생성 결과를 정렬해 같은 입력에서 byte-stable한 산출물이 나오게 한다.
+- [x] 한글명, 영문명, ticker 접두어, 대소문자, 초성 검색을 구현한다.
+- [x] 정확한 ticker와 ticker prefix를 일반 부분 일치보다 우선한다.
+- [x] desktop 검색은 Figma top navigation 검색창에, mobile 검색은 compact top bar/drawer에 배치한다.
+- [x] 회사 로고 대신 ticker/종목명 기반 접근 가능한 텍스트 badge를 사용한다.
+- [x] 후보 선택 시 `/api/stocks`로 Toss 지원 여부와 최신 이름을 검증한다.
 
 **테스트**
 
-- [ ] 원본 fixture의 정상/깨진 행/중복/테스트 종목 필터가 검증된다.
-- [ ] 검색 우선순위와 초성·대소문자 처리가 검증된다.
-- [ ] Toss 미지원·상장폐지 종목의 사용자 오류 상태가 검증된다.
+- [x] 원본 fixture의 정상/깨진 행/중복/테스트 종목 필터가 검증된다.
+- [x] 검색 우선순위와 초성·대소문자 처리가 검증된다.
+- [x] Toss 미지원·상장폐지 종목의 사용자 오류 상태가 검증된다.
 
 **완료 조건**
 

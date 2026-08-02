@@ -4,6 +4,7 @@ import { PortfolioQueryProvider } from "./api/QueryProvider";
 import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { AuthenticationGate } from "./components/AuthenticationGate";
 import { AppShell } from "./components/AppShell";
+import type { VerifiedSymbol } from "./components/SymbolSearch";
 import { allocations, holdings, movers, portfolioSummary } from "./mock-data";
 
 const periods = ["1D", "1W", "1M", "1Y"] as const;
@@ -24,7 +25,26 @@ function AssetBadge({ symbol }: { symbol: string }) {
   );
 }
 
-function PortfolioDashboard() {
+function formatCurrentPrice(symbol: VerifiedSymbol): string {
+  if (symbol.price === null) {
+    return "현재가를 제공하지 않습니다";
+  }
+
+  return new Intl.NumberFormat(
+    symbol.price.currency === "KRW" ? "ko-KR" : "en-US",
+    {
+      currency: symbol.price.currency,
+      maximumFractionDigits: symbol.price.currency === "KRW" ? 0 : 2,
+      style: "currency",
+    },
+  ).format(Number(symbol.price.lastPrice));
+}
+
+function PortfolioDashboard({
+  selectedSymbol,
+}: {
+  selectedSymbol: VerifiedSymbol | null;
+}) {
   const [period, setPeriod] = useState<(typeof periods)[number]>("1D");
   return (
     <main className="dashboard-main" id="overview">
@@ -39,6 +59,32 @@ function PortfolioDashboard() {
           미국장 개장 전
         </div>
       </section>
+
+      {selectedSymbol !== null ? (
+        <section
+          aria-label="선택한 종목"
+          className="selected-symbol-card"
+          id="selected-symbol"
+        >
+          <AssetBadge symbol={selectedSymbol.stock.symbol} />
+          <div>
+            <p className="card-label">SELECTED SYMBOL</p>
+            <strong>{selectedSymbol.stock.name}</strong>
+            <span>
+              {selectedSymbol.stock.symbol} · {selectedSymbol.stock.market}
+            </span>
+          </div>
+          <div className="selected-symbol-card__price">
+            <strong>{formatCurrentPrice(selectedSymbol)}</strong>
+            <span>
+              {selectedSymbol.price?.timestamp === undefined ||
+              selectedSymbol.price.timestamp === null
+                ? "현재가 시각 없음"
+                : `기준 ${new Date(selectedSymbol.price.timestamp).toLocaleString("ko-KR")}`}
+            </span>
+          </div>
+        </section>
+      ) : null}
 
       <section className="bento-grid" aria-label="포트폴리오 요약">
         <article className="card asset-card" id="chart">
@@ -184,9 +230,12 @@ function PortfolioDashboard() {
 
 function PortfolioApplication() {
   const { isFirebaseAvailable, status, user } = useAuth();
+  const [selectedSymbol, setSelectedSymbol] = useState<VerifiedSymbol | null>(
+    null,
+  );
 
   return (
-    <AppShell>
+    <AppShell onVerifiedSymbol={setSelectedSymbol}>
       {isFirebaseAvailable && status === "signed-out" ? (
         <AuthenticationGate />
       ) : (
@@ -201,7 +250,7 @@ function PortfolioApplication() {
               Firebase UID: <code>{user.uid}</code>
             </p>
           ) : null}
-          <PortfolioDashboard />
+          <PortfolioDashboard selectedSymbol={selectedSymbol} />
         </>
       )}
     </AppShell>
