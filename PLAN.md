@@ -300,7 +300,7 @@ graph LR
 - [ ] 토스 WTS에서 `client_id` / `client_secret`을 발급한다.
 - [ ] 토스 허용 IP 등록 가능 개수와 현재 개발 IP 등록 가능 여부를 확인한다.
 - [ ] GCP/Firebase 프로젝트 ID와 Cloud Run 리전을 확정한다.
-- [ ] Firebase Authentication의 Google 공급자를 활성화한다.
+- [x] Firebase Authentication의 Google 공급자를 활성화한다.
 - [ ] Vercel 프로젝트와 사용할 프로덕션 도메인을 확정한다.
 - [ ] 제품명과 UI 기본 언어(한국어/영어), 숫자·통화 표시 locale을 확정한다.
 - [ ] KRX/NASDAQ Trader 원본을 자동 또는 수동으로 내려받을 수 있는지 확인한다.
