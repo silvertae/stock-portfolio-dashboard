@@ -1,3 +1,9 @@
+import type {
+  ExchangeRate,
+  Price,
+  StockInfo,
+} from "@stock-portfolio/shared/contracts";
+
 export type ApiErrorKind =
   | "authentication-expired"
   | "forbidden"
@@ -37,9 +43,13 @@ export type PortfolioApiClient = {
     baseCurrency: "KRW" | "USD";
     dateTime?: string;
     quoteCurrency: "KRW" | "USD";
-  }): Promise<unknown>;
-  getPrices(symbols: string[]): Promise<unknown>;
-  getStocks(symbols: string[]): Promise<unknown>;
+  }): Promise<ApiResult<ExchangeRate>>;
+  getPrices(symbols: string[]): Promise<ApiResult<Price[]>>;
+  getStocks(symbols: string[]): Promise<ApiResult<StockInfo[]>>;
+};
+
+export type ApiResult<Result> = {
+  result: Result;
 };
 
 function errorKind(status: number): ApiErrorKind {
@@ -75,10 +85,10 @@ export function createPortfolioApiClient(
 ): PortfolioApiClient {
   const fetchImplementation = options.fetch ?? fetch;
 
-  async function get(
+  async function get<Result>(
     path: string,
     query: Record<string, string | undefined>,
-  ): Promise<unknown> {
+  ): Promise<ApiResult<Result>> {
     const idToken = await options.getIdToken();
 
     if (idToken === null) {
@@ -98,7 +108,7 @@ export function createPortfolioApiClient(
     const body = (await response.json().catch(() => ({}))) as ApiErrorEnvelope;
 
     if (response.ok) {
-      return body;
+      return body as ApiResult<Result>;
     }
 
     if (response.status === 401) {

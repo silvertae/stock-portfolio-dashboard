@@ -1,6 +1,7 @@
 import { useState, type PropsWithChildren } from "react";
 
 import { useAuth } from "../auth/AuthProvider";
+import { SymbolSearch, type VerifiedSymbol } from "./SymbolSearch";
 
 const navigation = [
   { href: "#overview", icon: "▦", label: "Dashboard" },
@@ -65,9 +66,11 @@ function AuthControl() {
   );
 }
 
-type AppShellProps = PropsWithChildren;
+type AppShellProps = PropsWithChildren<{
+  onVerifiedSymbol(symbol: VerifiedSymbol): void;
+}>;
 
-export function AppShell({ children }: AppShellProps) {
+export function AppShell({ children, onVerifiedSymbol }: AppShellProps) {
   const [isNavigationOpen, setIsNavigationOpen] = useState(false);
 
   const closeNavigation = () => setIsNavigationOpen(false);
@@ -98,10 +101,7 @@ export function AppShell({ children }: AppShellProps) {
           </nav>
         </div>
         <div className="topbar__actions">
-          <label className="market-search">
-            <span className="sr-only">종목 검색</span>
-            <input disabled placeholder="종목명 또는 티커 검색" type="search" />
-          </label>
+          <SymbolSearch onVerifiedSymbol={onVerifiedSymbol} />
           <AuthControl />
         </div>
       </header>
@@ -113,6 +113,9 @@ export function AppShell({ children }: AppShellProps) {
         <div className="sidebar__heading">
           <strong>Portfolio</strong>
           <span>PERSONAL WORKSPACE</span>
+        </div>
+        <div className="sidebar__search">
+          <SymbolSearch onVerifiedSymbol={onVerifiedSymbol} />
         </div>
         <nav className="sidebar__nav" aria-label="포트폴리오 메뉴">
           {navigation.map((item) => (
