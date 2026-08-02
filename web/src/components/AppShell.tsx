@@ -7,7 +7,7 @@ const navigation = [
   { href: "#overview", icon: "▦", label: "Dashboard" },
   { href: "#chart", icon: "⌁", label: "Chart" },
   { href: "#planner", icon: "◎", label: "Portfolio Planner" },
-  { href: "#holdings", icon: "▤", label: "Watchlist" },
+  { href: "#watchlist", icon: "▤", label: "Watchlist" },
 ] as const;
 
 function initials(name: string | null, email: string | null): string {
@@ -101,7 +101,7 @@ export function AppShell({ children, onVerifiedSymbol }: AppShellProps) {
             <a className="is-active" href="#overview">
               Dashboard
             </a>
-            <a href="#holdings">Watchlist</a>
+            <a href="#watchlist">Watchlist</a>
             <a href="#planner">Planner</a>
           </nav>
         </div>

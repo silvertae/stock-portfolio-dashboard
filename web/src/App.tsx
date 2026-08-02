@@ -5,7 +5,10 @@ import { AuthProvider, useAuth } from "./auth/AuthProvider";
 import { AuthenticationGate } from "./components/AuthenticationGate";
 import { AppShell } from "./components/AppShell";
 import type { VerifiedSymbol } from "./components/SymbolSearch";
-import { allocations, holdings, movers, portfolioSummary } from "./mock-data";
+import { WatchlistCard } from "./components/WatchlistCard";
+import { allocations, holdings, portfolioSummary } from "./mock-data";
+import { useWatchlist } from "./watchlist/useWatchlist";
+import { useWatchlistPrices } from "./watchlist/useWatchlistPrices";
 
 const periods = ["1D", "1W", "1M", "1Y"] as const;
 
@@ -42,10 +45,16 @@ function formatCurrentPrice(symbol: VerifiedSymbol): string {
 
 function PortfolioDashboard({
   selectedSymbol,
+  watchlist,
 }: {
   selectedSymbol: VerifiedSymbol | null;
+  watchlist: ReturnType<typeof useWatchlist>;
 }) {
   const [period, setPeriod] = useState<(typeof periods)[number]>("1D");
+  const pricesQuery = useWatchlistPrices(
+    watchlist.items,
+    watchlist.isAvailable,
+  );
   return (
     <main className="dashboard-main" id="overview">
       <section className="page-heading">
@@ -149,35 +158,19 @@ function PortfolioDashboard({
           </ul>
         </article>
 
-        <article className="card movers-card">
-          <div className="card-heading">
-            <div>
-              <p className="card-label">WATCHLIST</p>
-              <h2>Top Movers</h2>
-            </div>
-            <button className="text-button" type="button">
-              View all
-            </button>
-          </div>
-          <ul className="mover-list">
-            {movers.map((item) => (
-              <li key={item.symbol}>
-                <AssetBadge symbol={item.symbol} />
-                <div className="mover-list__identity">
-                  <strong>{item.name}</strong>
-                  <span>{item.symbol}</span>
-                </div>
-                <div className="mover-list__price">
-                  <strong>
-                    {item.currency === "KRW" ? "₩" : "$"}
-                    {item.price}
-                  </strong>
-                  <span>+{item.change}%</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </article>
+        <WatchlistCard
+          error={watchlist.error}
+          isAvailable={watchlist.isAvailable}
+          isLoading={watchlist.isLoading}
+          isMutating={watchlist.isMutating}
+          items={watchlist.items}
+          onRemove={watchlist.remove}
+          onReorder={watchlist.reorder}
+          previousPrices={pricesQuery.previousPrices}
+          prices={pricesQuery.data}
+          pricesError={pricesQuery.error}
+          pricesLoading={pricesQuery.isLoading}
+        />
 
         <article className="card holdings-card" id="holdings">
           <div className="card-heading holdings-card__heading">
@@ -233,9 +226,15 @@ function PortfolioApplication() {
   const [selectedSymbol, setSelectedSymbol] = useState<VerifiedSymbol | null>(
     null,
   );
+  const watchlist = useWatchlist();
+
+  function handleVerifiedSymbol(symbol: VerifiedSymbol) {
+    setSelectedSymbol(symbol);
+    watchlist.add(symbol);
+  }
 
   return (
-    <AppShell onVerifiedSymbol={setSelectedSymbol}>
+    <AppShell onVerifiedSymbol={handleVerifiedSymbol}>
       {isFirebaseAvailable && status === "signed-out" ? (
         <AuthenticationGate />
       ) : (
@@ -250,7 +249,10 @@ function PortfolioApplication() {
               Firebase UID: <code>{user.uid}</code>
             </p>
           ) : null}
-          <PortfolioDashboard selectedSymbol={selectedSymbol} />
+          <PortfolioDashboard
+            selectedSymbol={selectedSymbol}
+            watchlist={watchlist}
+          />
         </>
       )}
     </AppShell>
