@@ -497,21 +497,21 @@ Toss 실호출과 무관하게 로그인과 사용자 데이터 보안 경계를
 
 ### Task 8: 와치리스트 CRUD와 현재가
 
-- [ ] `users/{uid}/watchlist/{symbol}` 추가·삭제·순서 변경을 구현한다.
-- [ ] `sortOrder` 변경은 작은 watchlist를 전제로 batch write로 원자적으로 저장한다.
-- [ ] 문서 ID와 필드 symbol이 일치하게 하고 중복 추가를 방지한다.
-- [ ] 전체 symbol을 정규화·중복 제거해 `/api/prices` 한 번으로 조회한다.
-- [ ] 200개 상한을 UI와 요청 스키마 양쪽에서 강제한다.
-- [ ] Figma의 `Top Gainers` card를 watchlist 요약 card로 치환하고 사용자 저장 순서를 유지한다.
-- [ ] 등락은 색상 외에 부호와 텍스트를 함께 표시한다.
-- [ ] 추가·삭제·재정렬에 낙관적 업데이트와 실패 rollback을 적용한다.
-- [ ] TanStack Query key와 stale time을 가격 캐시 정책에 맞춘다.
+- [x] `users/{uid}/watchlist/{symbol}` 추가·삭제·순서 변경을 구현한다.
+- [x] `sortOrder` 변경은 작은 watchlist를 전제로 batch write로 원자적으로 저장한다.
+- [x] 문서 ID와 필드 symbol이 일치하게 하고 중복 추가를 방지한다.
+- [x] 전체 symbol을 정규화·중복 제거해 `/api/prices` 한 번으로 조회한다.
+- [x] 200개 상한을 UI와 요청 스키마 양쪽에서 강제한다.
+- [x] Figma의 `Top Gainers` card를 watchlist 요약 card로 치환하고 사용자 저장 순서를 유지한다.
+- [x] 등락은 색상 외에 부호와 텍스트를 함께 표시한다.
+- [x] 추가·삭제·재정렬에 낙관적 업데이트와 실패 rollback을 적용한다.
+- [x] TanStack Query key와 stale time을 가격 캐시 정책에 맞춘다.
 
 **테스트**
 
-- [ ] 추가/중복/삭제/재정렬/rollback 훅 동작이 검증된다.
-- [ ] 다건 가격 요청이 한 번만 발생하고 query cache가 재사용된다.
-- [ ] 200개 초과가 Firestore 쓰기와 upstream 호출 전에 차단된다.
+- [x] 추가/중복/삭제/재정렬/rollback 훅 동작이 검증된다.
+- [x] 다건 가격 요청이 한 번만 발생하고 query cache가 재사용된다.
+- [x] 200개 초과가 Firestore 쓰기와 upstream 호출 전에 차단된다.
 
 **완료 조건**
 
