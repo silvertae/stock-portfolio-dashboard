@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Price } from "@stock-portfolio/shared/contracts";
 
 import { usePortfolioApi } from "../api/usePortfolioApi";
 import { SymbolSearch } from "./SymbolSearch";
@@ -29,6 +30,15 @@ const master = {
 
 const getPrices = vi.fn();
 const getStocks = vi.fn();
+
+function deferred<Value>() {
+  let resolve!: (value: Value) => void;
+  const promise = new Promise<Value>((promiseResolve) => {
+    resolve = promiseResolve;
+  });
+
+  return { promise, resolve };
+}
 
 function renderSearch(onVerifiedSymbol = vi.fn()) {
   const queryClient = new QueryClient({
@@ -128,5 +138,76 @@ describe("SymbolSearch", () => {
         candidate: expect.objectContaining({ symbol: "AAPL" }),
       }),
     );
+  });
+
+  it("ignores a completed verification superseded by a newer selection", async () => {
+    const firstPrice = deferred<{ result: Price[] }>();
+    getStocks.mockImplementation(async (symbols: string[]) => ({
+      result: symbols.map((symbol) =>
+        symbol === "AAPL"
+          ? {
+              currency: "USD",
+              englishName: "Apple Inc.",
+              market: "NASDAQ",
+              name: "Apple Inc.",
+              securityType: "COMMON_STOCK",
+              sharesOutstanding: "100",
+              status: "ACTIVE",
+              symbol,
+            }
+          : {
+              currency: "KRW",
+              englishName: "Samsung Electronics Co., Ltd.",
+              market: "KOSPI",
+              name: "삼성전자",
+              securityType: "COMMON_STOCK",
+              sharesOutstanding: "100",
+              status: "ACTIVE",
+              symbol,
+            },
+      ),
+    }));
+    getPrices.mockImplementation(async (symbols: string[]) => {
+      if (symbols[0] === "AAPL") {
+        return firstPrice.promise;
+      }
+
+      return {
+        result: [
+          {
+            currency: "KRW",
+            lastPrice: "70000",
+            symbol: "005930",
+            timestamp: "2026-08-02T00:00:00.000Z",
+          },
+        ],
+      };
+    });
+    const { onVerifiedSymbol } = renderSearch();
+    const input = screen.getByRole("combobox");
+
+    fireEvent.change(input, { target: { value: "aapl" } });
+    fireEvent.click(await screen.findByRole("option", { name: /Apple Inc./ }));
+    await waitFor(() => expect(getPrices).toHaveBeenCalledWith(["AAPL"]));
+
+    fireEvent.change(input, { target: { value: "삼성" } });
+    fireEvent.click(await screen.findByRole("option", { name: /삼성전자/ }));
+
+    await waitFor(() => expect(onVerifiedSymbol).toHaveBeenCalledOnce());
+    expect(input).toHaveValue("삼성전자 (005930)");
+
+    firstPrice.resolve({
+      result: [
+        {
+          currency: "USD",
+          lastPrice: "200",
+          symbol: "AAPL",
+          timestamp: "2026-08-02T00:00:00.000Z",
+        },
+      ],
+    });
+
+    await waitFor(() => expect(onVerifiedSymbol).toHaveBeenCalledOnce());
+    expect(input).toHaveValue("삼성전자 (005930)");
   });
 });

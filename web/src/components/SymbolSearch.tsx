@@ -1,7 +1,7 @@
 import type { Price, StockInfo } from "@stock-portfolio/shared/contracts";
 import type { SymbolMasterEntry } from "@stock-portfolio/shared/symbols";
 import { useMutation } from "@tanstack/react-query";
-import { useEffect, useId, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 import { PortfolioApiError } from "../api/client";
 import { usePortfolioApi } from "../api/usePortfolioApi";
@@ -11,6 +11,15 @@ export type VerifiedSymbol = {
   candidate: SymbolMasterEntry;
   price: Price | null;
   stock: StockInfo;
+};
+
+type VerificationRequest = {
+  candidate: SymbolMasterEntry;
+  requestId: number;
+};
+
+type VerificationResult = VerifiedSymbol & {
+  requestId: number;
 };
 
 type SymbolSearchProps = {
@@ -48,15 +57,17 @@ export function SymbolSearch({ onVerifiedSymbol }: SymbolSearchProps) {
   const [activeIndex, setActiveIndex] = useState(-1);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const latestVerificationRequestId = useRef(0);
   const {
     error: suggestionError,
     isLoading,
     suggestions,
   } = useSymbolSuggestions(query);
   const verification = useMutation({
-    mutationFn: async (
-      candidate: SymbolMasterEntry,
-    ): Promise<VerifiedSymbol> => {
+    mutationFn: async ({
+      candidate,
+      requestId,
+    }: VerificationRequest): Promise<VerificationResult> => {
       const stockResponse = await api.getStocks([candidate.symbol]);
       const stock = matchingStock(stockResponse.result, candidate);
 
@@ -69,9 +80,13 @@ export function SymbolSearch({ onVerifiedSymbol }: SymbolSearchProps) {
         (item) => item.symbol.toUpperCase() === stock.symbol.toUpperCase(),
       );
 
-      return { candidate, price: price ?? null, stock };
+      return { candidate, price: price ?? null, requestId, stock };
     },
-    onSuccess: (symbol) => {
+    onSuccess: ({ requestId, ...symbol }) => {
+      if (requestId !== latestVerificationRequestId.current) {
+        return;
+      }
+
       setQuery(`${symbol.stock.name} (${symbol.stock.symbol})`);
       onVerifiedSymbol(symbol);
     },
@@ -85,7 +100,10 @@ export function SymbolSearch({ onVerifiedSymbol }: SymbolSearchProps) {
 
   function select(candidate: SymbolMasterEntry) {
     setIsOpen(false);
-    verification.mutate(candidate);
+    const requestId = latestVerificationRequestId.current + 1;
+
+    latestVerificationRequestId.current = requestId;
+    verification.mutate({ candidate, requestId });
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {

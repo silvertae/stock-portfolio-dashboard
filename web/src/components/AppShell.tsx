@@ -75,6 +75,11 @@ export function AppShell({ children, onVerifiedSymbol }: AppShellProps) {
 
   const closeNavigation = () => setIsNavigationOpen(false);
 
+  function handleSidebarVerifiedSymbol(symbol: VerifiedSymbol) {
+    closeNavigation();
+    onVerifiedSymbol(symbol);
+  }
+
   return (
     <div className="dashboard-shell">
       <header className="topbar">
@@ -115,7 +120,7 @@ export function AppShell({ children, onVerifiedSymbol }: AppShellProps) {
           <span>PERSONAL WORKSPACE</span>
         </div>
         <div className="sidebar__search">
-          <SymbolSearch onVerifiedSymbol={onVerifiedSymbol} />
+          <SymbolSearch onVerifiedSymbol={handleSidebarVerifiedSymbol} />
         </div>
         <nav className="sidebar__nav" aria-label="포트폴리오 메뉴">
           {navigation.map((item) => (
